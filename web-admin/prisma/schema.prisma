@@ -1,0 +1,301 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Breeder {
+  id              String   @id @default(cuid())
+  name            String
+  owner           String?
+  location        String?
+  city            String?
+  uf              String?
+  logo            String   @default("")
+  coverImage      String   @default("")
+  description     String   @default("")
+  establishedYear Int?
+  verified        Boolean  @default(false)
+  rating          Float    @default(5.0)
+  phone           String   @default("")
+  whatsapp        String   @default("")
+  instagram       String   @default("")
+  specialties     String   @default("[]")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @default(now()) @updatedAt
+  animals         Animal[]
+}
+
+model Animal {
+  id               String                   @id @default(cuid())
+  name             String
+  alternativeName  String?
+  slug             String?
+  rgd              String?
+  birthDate        String?
+  lineage          String?
+  category         String                   @default("Touros")
+  breederId        String?
+  breeder          String                   @default("NeloreHub")
+  imageUrl         String                   @default("")
+  gallery          String                   @default("[]")
+  sex              String                   @default("Macho")
+  age              String                   @default("ND")
+  race             String                   @default("Nelore PO")
+  weight           String?
+  iabczScore       String?
+  mgteScore        String?
+  isFeatured       Boolean                  @default(false)
+  semenAvailable   Boolean                  @default(false)
+  technicalComment String                   @default("")
+  historicalInfo   String?
+  pedigree         String                   @default("{}")
+  deps             String                   @default("[]")
+  sellerContact    String                   @default("{}")
+  publishedAt      String                   @default("")
+  createdAt        DateTime                 @default(now())
+  updatedAt        DateTime                 @default(now()) @updatedAt
+  breederProfile   Breeder?                 @relation(fields: [breederId], references: [id])
+  awards           AnimalAward[]
+  genealogy        AnimalGenealogy?
+  images           AnimalImage[]
+  measurements     AnimalMeasurement?
+  favoritedBy      FavoriteAnimal[]
+  favoriteItems    FavoriteCollectionItem[]
+}
+
+model AnimalMeasurement {
+  id                     String @id @default(cuid())
+  animalId               String @unique
+  frontHeightCm          Int?
+  rearHeightCm           Int?
+  bodyLengthCm           Int?
+  chestCircumferenceCm   Int?
+  rumpLengthCm           Int?
+  rumpWidthCm            Int?
+  scrotalCircumferenceCm Int?
+  maxWeightKg            Int?
+  animal                 Animal @relation(fields: [animalId], references: [id], onDelete: Cascade)
+}
+
+model AnimalAward {
+  id          String  @id @default(cuid())
+  animalId    String
+  title       String?
+  event       String?
+  location    String?
+  year        String?
+  description String
+  sortOrder   Int     @default(0)
+  animal      Animal  @relation(fields: [animalId], references: [id], onDelete: Cascade)
+}
+
+model AnimalImage {
+  id        String  @id @default(cuid())
+  animalId  String
+  url       String
+  caption   String?
+  sortOrder Int     @default(0)
+  isMain    Boolean @default(false)
+  animal    Animal  @relation(fields: [animalId], references: [id], onDelete: Cascade)
+}
+
+model AnimalGenealogy {
+  id                      String   @id @default(cuid())
+  animalId                String   @unique
+  fatherName              String?
+  fatherRgd               String?
+  fatherId                String?
+  motherName              String?
+  motherRgd               String?
+  motherId                String?
+  paternalGrandfatherName String?
+  paternalGrandfatherRgd  String?
+  paternalGrandfatherId   String?
+  paternalGrandmotherName String?
+  paternalGrandmotherRgd  String?
+  paternalGrandmotherId   String?
+  maternalGrandfatherName String?
+  maternalGrandfatherRgd  String?
+  maternalGrandfatherId   String?
+  maternalGrandmotherName String?
+  maternalGrandmotherRgd  String?
+  maternalGrandmotherId   String?
+  source                  String   @default("manual")
+  lastUpdatedAt           DateTime @default(now())
+  animal                  Animal   @relation(fields: [animalId], references: [id], onDelete: Cascade)
+}
+
+model AnimalRelationship {
+  id               String   @id @default(cuid())
+  parentAnimalId   String
+  childAnimalId    String
+  relationshipType String   @default("offspring")
+  createdAt        DateTime @default(now())
+
+  @@unique([parentAnimalId, childAnimalId])
+}
+
+model Auction {
+  id           String   @id @default(cuid())
+  title        String
+  date         String
+  time         String
+  organizer    String
+  transmission String
+  bannerUrl    String   @default("")
+  lotsCount    Int      @default(0)
+  badge        String   @default("AO VIVO")
+  status       String   @default("agendado")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @default(now()) @updatedAt
+}
+
+model User {
+  id            String               @id @default(cuid())
+  authUserId    String?              @unique
+  name          String
+  email         String               @unique
+  farmName      String?
+  phone         String?
+  whatsapp      String?
+  role          String               @default("USER")
+  planTier      String               @default("free")
+  status        String               @default("Ativo")
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @default(now()) @updatedAt
+  favorites     FavoriteAnimal[]
+  collections   FavoriteCollection[]
+  subscriptions Subscription[]
+  auditLogs     AuditLog[]
+  quizScores    QuizScore[]
+  feedbackReports FeedbackReport[]
+}
+
+model Subscription {
+  id                     String    @id @default(cuid())
+  userId                 String
+  provider               String    @default("eduzz")
+  providerSubscriptionId String?   @unique
+  plan                   String
+  status                 String    @default("PENDING")
+  currentPeriodEnd       DateTime?
+  canceledAt             DateTime?
+  providerProductId      String?
+  lastProviderEventAt    DateTime?
+  lastPaymentAt          DateTime?
+  lastInvoiceId          String?
+  accessRevokedAt        DateTime?
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @default(now()) @updatedAt
+  user                   User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+}
+
+model WebhookEvent {
+  id              String   @id @default(cuid())
+  provider        String   @default("eduzz")
+  providerEventId String   @unique
+  eventType       String
+  payloadSummary  String   @default("{}")
+  processedAt     DateTime @default(now())
+  createdAt       DateTime @default(now())
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  actorUserId  String?
+  actorAuthId  String?
+  action       String
+  resourceType String
+  resourceId   String?
+  outcome      String   @default("SUCCESS")
+  metadata     String   @default("{}")
+  ipHash       String?
+  createdAt    DateTime @default(now())
+  actor        User?    @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([action, createdAt])
+  @@index([actorAuthId, createdAt])
+}
+
+model FavoriteCollection {
+  id          String                   @id @default(cuid())
+  userId      String
+  name        String
+  description String?
+  color       String                   @default("#C9A25E")
+  icon        String                   @default("folder")
+  createdAt   DateTime                 @default(now())
+  updatedAt   DateTime                 @default(now()) @updatedAt
+  user        User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items       FavoriteCollectionItem[]
+}
+
+model FavoriteCollectionItem {
+  id           String             @id @default(cuid())
+  collectionId String
+  animalId     String
+  createdAt    DateTime           @default(now())
+  animal       Animal             @relation(fields: [animalId], references: [id], onDelete: Cascade)
+  collection   FavoriteCollection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+
+  @@unique([collectionId, animalId])
+}
+
+model FavoriteAnimal {
+  id        String   @id @default(cuid())
+  userId    String
+  animalId  String
+  createdAt DateTime @default(now())
+  animal    Animal   @relation(fields: [animalId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, animalId])
+}
+
+model QuizScore {
+  id                String   @id @default(cuid())
+  userId            String?
+  playerName        String
+  score             Int
+  questionsAnswered Int      @default(0)
+  maxStreak         Int      @default(0)
+  user              User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt         DateTime @default(now())
+
+  @@index([score(sort: Desc)])
+  @@index([userId, score(sort: Desc), createdAt, id], map: "QuizScore_user_best_idx")
+  @@index([createdAt])
+}
+
+model FeedbackReport {
+  id            String   @id @default(cuid())
+  userId        String?
+  userName      String?
+  userEmail     String?
+  type          String   @default("BUG")
+  title         String
+  description   String
+  screenshotUrl String?
+  deviceInfo    String?  @default("")
+  status        String   @default("PENDING")
+  adminNotes    String?
+  responseText        String?
+  responseVersion     Int       @default(0)
+  responsePublishedAt DateTime?
+  responseReadAt      DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @default(now()) @updatedAt
+  user          User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([userId])
+  @@index([userId, responseReadAt, responsePublishedAt])
+}
+

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.expo/
+.git/
+.vercel/
+.env*
+docs/
+tests/
+releases/
+.native-export/
+assets/images/brand/chancela-reference.jpg
+*.tsbuildinfo

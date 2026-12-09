@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <soap:Body><PesquisarAnimalRGD_GENResponse xmlns="https://www.abczstat.com.br/softwareterceiros/"><PesquisarAnimalRGD_GENResult>
+    <mensagem>OK</mensagem>
+    <animaisPesquisados><AnimalParaGenealogia>
+      <racacodigo>1</racacodigo><racasigla>NE</racasigla><graudesanguecodigo>1</graudesanguecodigo><graudesanguesigla>PO</graudesanguesigla><sexo>M</sexo><serie>TEST</serie><rgd>C001</rgd><rgn>0001</rgn><nome>ANIMAL DE TESTE &amp; CIA</nome><nascimento>01/01/2020</nascimento>
+      <pai><racasigla>NE</racasigla><graudesanguesigla>PO</graudesanguesigla><serie>PAI</serie><rgn>0002</rgn><rgd>P002</rgd></pai>
+      <mae><racasigla>NE</racasigla><graudesanguesigla>PO</graudesanguesigla><rgd>M003</rgd></mae>
+    </AnimalParaGenealogia></animaisPesquisados>
+    <!-- Deliberately unordered: relationships must come from the parent keys. Synthetic data. -->
+    <animaisDaGenealogia>
+      <AnimalParaGenealogia><racasigla>NE</racasigla><graudesanguesigla>PO</graudesanguesigla><sexo>F</sexo><rgd>M003</rgd><nome>MAE TESTE</nome><pai xsi:nil="true"/><mae xsi:nil="true"/></AnimalParaGenealogia>
+      <AnimalParaGenealogia><racasigla>NE</racasigla><graudesanguesigla>PO</graudesanguesigla><sexo>M</sexo><rgd>A004</rgd><nome>AVO TESTE</nome><pai><serie>BIS</serie><rgn>0005</rgn></pai></AnimalParaGenealogia>
+      <AnimalParaGenealogia><racasigla>NE</racasigla><graudesanguesigla>PO</graudesanguesigla><sexo>M</sexo><serie>PAI</serie><rgn>0002</rgn><rgd>P002</rgd><nome>PAI TESTE</nome><pai><racasigla>NE</racasigla><graudesanguesigla>PO</graudesanguesigla><rgd>A004</rgd></pai><mae xsi:nil="true"/></AnimalParaGenealogia>
+      <AnimalParaGenealogia><racasigla>NE</racasigla><graudesanguesigla>PO</graudesanguesigla><sexo>M</sexo><serie>BIS</serie><rgn>0005</rgn><nome>BISAVO TESTE</nome></AnimalParaGenealogia>
+      <AnimalParaGenealogia><racasigla>NE</racasigla><graudesanguesigla>PO</graudesanguesigla><sexo>M</sexo><rgd>M003</rgd><nome>OUTRO ANIMAL MESMO RGD SEXO DIFERENTE</nome></AnimalParaGenealogia>
+    </animaisDaGenealogia>
+  </PesquisarAnimalRGD_GENResult></PesquisarAnimalRGD_GENResponse></soap:Body>
+</soap:Envelope>

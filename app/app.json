@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "NeloreHub",
+    "slug": "nelorehub",
+    "version": "1.0.2",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "nelorehub",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.nelorehub.app",
+      "buildNumber": "3"
+    },
+    "android": {
+      "package": "com.nelorehub.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#1D2E42",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 3
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#1D2E42",
+          "imageWidth": 200
+        }
+      ],
+      "expo-font",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-secure-store",
+      "expo-image"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "7439ed5f-966d-4206-a2d0-a82bee89ee5a"
+      }
+    },
+    "owner": "skytreft"
+  }
+}

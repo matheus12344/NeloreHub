@@ -1,0 +1,1 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><PesquisarAnimalRGD_GENResponse xmlns="https://www.abczstat.com.br/softwareterceiros/"><PesquisarAnimalRGD_GENResult><mensagem>Nenhum animal encontrado</mensagem><animaisPesquisados/><animaisDaGenealogia/></PesquisarAnimalRGD_GENResult></PesquisarAnimalRGD_GENResponse></soap:Body></soap:Envelope>

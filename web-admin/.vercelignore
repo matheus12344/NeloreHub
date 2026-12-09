@@ -1,0 +1,13 @@
+# Ignore test files and local test configs in Vercel deployment
+tests/
+*.test.ts
+*.test.tsx
+vitest.config.ts
+scripts/
+.env*
+!.env.example
+docs/
+.agents/
+.claude/
+.windsurf/
+

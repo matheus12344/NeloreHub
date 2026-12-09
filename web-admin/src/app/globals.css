@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --color-nelore-blue: #0B1B3D;
+  --color-nelore-blue-light: #162B5B;
+  --color-nelore-gold: #D4AF37;
+  --color-nelore-gold-light: #F4C430;
+  --color-nelore-gold-dark: #B8860B;
+}
+
+:root {
+  --background: #0B1B3D; /* Luxury Dark Theme */
+  --foreground: #F8F9FA;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar for modern feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B1B3D;
+}
+::-webkit-scrollbar-thumb {
+  background: #162B5B;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+/* Custom React-Quill Dark Theme Overrides */
+.ql-snow .ql-toolbar {
+  background-color: #07132D !important;
+  border-color: #162B5B !important;
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+}
+
+.ql-snow .ql-container {
+  border-color: #162B5B !important;
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+  font-family: inherit !important;
+}
+
+.ql-snow .ql-editor {
+  min-height: 12rem;
+  color: #e5e7eb; /* text-gray-200 */
+}
+
+.ql-snow .ql-stroke {
+  stroke: #9ca3af !important; /* text-gray-400 */
+}
+
+.ql-snow .ql-fill {
+  fill: #9ca3af !important;
+}
+
+.ql-snow .ql-picker {
+  color: #9ca3af !important;
+}
+
+.ql-snow .ql-picker-options {
+  background-color: #0B1B3D !important;
+  border-color: #162B5B !important;
+}
+
+.ql-snow .ql-tooltip {
+  background-color: #0B1B3D !important;
+  border-color: #162B5B !important;
+  color: #e5e7eb !important;
+}
+.ql-snow .ql-tooltip input[type=text] {
+  background-color: #07132D !important;
+  border-color: #162B5B !important;
+  color: white !important;
+}
